@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>H&amp;LITGame · Biến Từ vựng thành siêu năng lực</title>
-<meta name="description" content="Hai mùa phiêu lưu song ngữ, bản tiếng Anh và tiếng Trung: vừa chinh phục ngoại ngữ, vừa mở ra kho tri thức từ văn học đến thiên văn học. Chơi ngay trên trình duyệt.">
+<title>H&amp;LITGame · Biến từ vựng thành siêu năng lực</title>
+<meta name="description" content="Chuỗi game phiêu lưu nhiều mùa giúp các em học tiếng Anh và tiếng Trung, mở ra kho tri thức từ văn học đến thiên văn học. Chơi trên web, ứng dụng di động và bản cài đặt máy tính.">
 <meta name="theme-color" content="#fffaf0">
-<meta property="og:title" content="H&amp;LITGame · Biến Từ vựng thành siêu năng lực">
-<meta property="og:description" content="Hai mùa phiêu lưu song ngữ, bản tiếng Anh và tiếng Trung: vừa chinh phục ngoại ngữ, vừa mở ra kho tri thức từ văn học đến thiên văn học.">
+<meta property="og:title" content="H&amp;LITGame · Biến từ vựng thành siêu năng lực">
+<meta property="og:description" content="Chuỗi game phiêu lưu nhiều mùa giúp các em học tiếng Anh và tiếng Trung, mở ra kho tri thức từ văn học đến thiên văn học.">
 <meta property="og:image" content="https://haianhhadang-collab.github.io/HLITGame/img/ss1.webp">
 <link rel="icon" href="img/bong.webp">
 <link rel="preload" as="image" href="img/ss1.webp">
@@ -86,7 +86,6 @@ h1 em b { font-weight: 800; color: var(--cam); }
 .so-lieu > div:nth-child(2) b { background: var(--bh-nhat); color: var(--bh-dam); }
 .so-lieu > div:nth-child(3) b { background: var(--tim-nhat); color: var(--tim-dam); }
 .so-lieu span { display: block; white-space: nowrap; font-size: 13px; font-weight: 600; line-height: 1.3; }
-.so-lieu span.dai { white-space: normal; max-width: 150px; }
 /* Hai thẻ vào game ngay ở màn đầu: mỗi mùa một màu */
 .vao { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 2vw, 24px); padding-bottom: clamp(16px, 3.2svh, 34px); }
 .the { display: grid; grid-template-columns: minmax(110px, 38%) 1fr; gap: clamp(12px, 1.6vw, 20px); align-items: center; background: var(--trang); border: 2px solid transparent; border-radius: 24px; padding: 10px; box-shadow: var(--bong); transition: transform .2s, border-color .2s; }
@@ -204,6 +203,33 @@ ol.buoc { padding: 0; margin: 0; }
   h1 { font-size: clamp(34px, 5vw, 56px); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .nut, .the { transition: none; } .manh span, .sao { animation: none; } }
+/* Màn đầu chia vùng: tiêu đề và số liệu bên trái, lời giới thiệu ở giữa, Angela bên phải */
+.giua { grid-template-areas: "tieu loi ang" "so loi ang"; row-gap: 18px; }
+.g-tieu { grid-area: tieu; } .g-loi { grid-area: loi; align-self: end; } .giua > .so-lieu { grid-area: so; margin-top: 0; display: grid; grid-template-columns: repeat(2, max-content); } .angela { grid-area: ang; }
+@media (max-width: 1200px) { .giua { grid-template-areas: "tieu loi" "so loi"; } }
+@media (max-width: 1100px) { .giua { grid-template-areas: "tieu" "loi" "so"; row-gap: 14px; } }
+/* Số liệu dạng chữ: biểu tượng màu + dòng chính + dòng phụ */
+.so-lieu > div:nth-child(4) b { background: var(--cam-nhat); color: var(--cam-dam); }
+.so-lieu b svg { width: 22px; height: 22px; }
+.so-lieu span strong { display: block; font-size: 13.5px; font-weight: 750; }
+.so-lieu span { color: var(--nhat); font-weight: 500; font-size: 12px; }
+.loi-dau .nen-tang { display: block; margin-top: 8px; color: var(--muc); font-weight: 600; }
+.muc-dau p .phu-nho { display: block; color: var(--muc); font-weight: 700; margin-bottom: 4px; }
+/* Thẻ "Sắp ra mắt" */
+.mua.sap { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: clamp(18px, 3vw, 40px); background: var(--trang); border: 3px dashed #f2b8a6; }
+.mua.sap .so { display: inline-block; color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; margin-bottom: 10px; background: var(--cam-dam); }
+.mua.sap h3 { font-size: clamp(24px, 2.8vw, 34px); font-weight: 800; letter-spacing: -.03em; line-height: 1.15; margin-bottom: 8px; }
+.mua.sap p { color: var(--nhat); max-width: 760px; }
+.manh-bi { display: flex; gap: 10px; }
+.manh-bi span { width: clamp(50px, 6vw, 72px); aspect-ratio: 1; display: grid; place-items: center; border-radius: 18px; font-size: clamp(26px, 3vw, 38px); font-weight: 800; color: #fff; box-shadow: 0 4px 0 rgba(31, 42, 92, .16); animation: bay 4.8s ease-in-out infinite; }
+.manh-bi span:nth-child(1) { background: var(--cam); rotate: -8deg; } .manh-bi span:nth-child(2) { background: var(--vang); color: var(--muc); rotate: 5deg; animation-delay: -1.6s; } .manh-bi span:nth-child(3) { background: var(--tim); rotate: -4deg; animation-delay: -3.2s; }
+.meo { grid-template-columns: repeat(4, 1fr); }
+.meo > div:nth-child(4) svg { background: var(--tim-nhat); color: var(--tim-dam); }
+.meo > div:nth-child(2) svg { background: var(--vang-nhat); color: #8a5a00; }
+.meo > div:nth-child(3) svg { background: var(--cam-nhat); color: var(--cam-dam); }
+@media (max-width: 1100px) { .meo { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 680px) { .giua > .so-lieu { grid-template-columns: 1fr 1fr; } .so-lieu span { white-space: normal; } .so-lieu > div { min-width: 0; } .mua.sap { grid-template-columns: 1fr; } .manh-bi span { width: 46px; font-size: 24px; } .meo { grid-template-columns: 1fr; } .so-lieu span strong { font-size: 12.5px; } }
+@media (prefers-reduced-motion: reduce) { .manh-bi span { animation: none; } }
 </style>
 </head>
 <body>
@@ -212,26 +238,27 @@ ol.buoc { padding: 0; margin: 0; }
   <div class="thanh">
     <a class="hieu" href="./"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1f2a5c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l5 5L9 20H4v-5z"/><path d="M13 6l5 5"/></svg></span><span>H<i>&amp;</i>LITGame</span></a>
     <nav aria-label="Trên trang này">
-      <span class="an-nho">E/CA LIT · Season 1 &amp; 2</span>
-      <a class="ngoai-nho" href="#hai-mua">Hai mùa</a>
+      <span class="an-nho">Cùng LIT Education</span>
+      <a class="ngoai-nho" href="#hai-mua">Các mùa</a>
       <a class="ngoai-nho" href="#cach-choi">Cách chơi</a>
       <a href="#lit">Dành cho ba mẹ</a>
     </nav>
   </div>
 
   <div class="giua">
-    <div>
+    <div class="g-tieu">
       <div class="manh" aria-hidden="true"><span>A</span><span lang="zh-Hans">字</span><span>b</span><span lang="zh-Hans">星</span><span>c</span></div>
       <p class="nho-hoa">Phiêu lưu song ngữ · Tiếng Anh và tiếng Trung</p>
-      <h1>Biến Từ vựng<br><em>thành siêu <b class="danh-dau">năng&nbsp;lực</b></em></h1>
+      <h1>Biến từ vựng<br><em>thành siêu <b class="danh-dau">năng&nbsp;lực</b></em></h1>
     </div>
-    <div>
-      <p class="loi-dau">Không đơn thuần là một hành trình chinh phục ngoại ngữ, mỗi chuyến phiêu lưu trong trò chơi còn là một cánh cửa mở ra kho tàng tri thức đa lĩnh vực, từ văn học đến thiên văn học. Mọi thử thách đều được thiết kế tỉ mỉ và bảo chứng bởi các chuyên gia đầu ngành. Đặc biệt, trong mùa 2 này, người chơi sẽ được đắm chìm vào không gian vũ trụ chuẩn xác và đầy kỳ thú dưới sự tư vấn chuyên môn trực tiếp từ Chủ tịch Hội Thiên văn và Vũ trụ học Việt Nam (VACA).</p>
-      <div class="so-lieu">
-        <div><b>2</b><span>mùa phiêu lưu</span></div>
-        <div><b>31</b><span>chương truyện</span></div>
-        <div><b>2</b><span class="dai">phiên bản, tiếng Anh và tiếng Trung</span></div>
-      </div>
+    <div class="g-loi">
+      <p class="loi-dau">Không chỉ là hành trình chinh phục ngoại ngữ, mỗi chuyến phiêu lưu trong chuỗi nhiều mùa game của H&amp;LITGame còn mở ra kho tàng tri thức từ văn học đến thiên văn học. Toàn bộ nội dung được thẩm định bởi chuyên gia đầu ngành. Đặc biệt, mùa 2 có sự cố vấn trực tiếp từ Chủ tịch Hội Thiên văn và Vũ trụ học Việt Nam (VACA). <span class="nen-tang">Tất cả các game đều sẵn sàng trên web, ứng dụng di động và bản cài đặt máy tính.</span></p>
+    </div>
+    <div class="so-lieu">
+      <div><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg></b><span><strong>Những chuyến phiêu lưu</strong>Đang tiếp tục ra mắt</span></div>
+      <div><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21a2 2 0 0 1 2-2h13v2"/></svg></b><span><strong>Hàng trăm chương truyện</strong>Và còn tăng thêm</span></div>
+      <div><b>2</b><span><strong>2 ngôn ngữ</strong>Anh &amp; Trung</span></div>
+      <div><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="14" height="10" rx="1.5"/><path d="M6 18h6"/><rect x="17" y="8" width="5" height="12" rx="1.2"/></svg></b><span><strong>Đa nền tảng</strong>Web · Di động · Máy tính</span></div>
     </div>
     <figure class="angela">
       <img src="img/angela.webp" alt="Chị Angela, người dẫn chuyện của LIT Education, đang vẫy chào" width="331" height="1059">
@@ -244,7 +271,7 @@ ol.buoc { padding: 0; margin: 0; }
     <div class="the m1">
       <img src="img/ss1.webp" alt="" width="1280" height="720">
       <div>
-        <p class="nho-hoa">Season 1 · 21 chương</p>
+        <p class="nho-hoa">Session 1 · 21 chương</p>
         <h2>Hành trình của những giấc mơ</h2>
         <div class="nut-hang">
           <a class="nut" href="https://haianhhadang-collab.github.io/lit-ss1-english/" lang="en">English</a>
@@ -255,8 +282,8 @@ ol.buoc { padding: 0; margin: 0; }
     <div class="the m2">
       <img src="img/ss2.webp" alt="" width="1280" height="720">
       <div>
-        <p class="nho-hoa">Season 2 · 10 chương</p>
-        <h2>Giấc Mơ Vẫn Tiếp Diễn</h2>
+        <p class="nho-hoa">Session 2 · 10 chương</p>
+        <h2>Vẫn còn đang mơ</h2>
         <div class="nut-hang">
           <a class="nut" href="https://haianhhadang-collab.github.io/lit-ss2-english/" lang="en">English</a>
           <a class="nut vien" href="https://haianhhadang-collab.github.io/lit-ss2-chinese/" lang="zh-Hans" aria-label="中文 · Chơi bản tiếng Trung">中文</a>
@@ -269,25 +296,25 @@ ol.buoc { padding: 0; margin: 0; }
 <main>
   <section id="hai-mua" aria-labelledby="hai-mua-tieu-de">
     <div class="muc-dau">
-      <h2 id="hai-mua-tieu-de">Hai mùa phiêu lưu,<br><em class="danh-dau">một kho từ vựng lớn dần.</em></h2>
-      <p>Mỗi mùa có bản tiếng Anh và bản tiếng Trung. Lời thoại hiện song song với tiếng Việt và có giọng đọc, để các bạn nhỏ vừa nghe vừa hiểu.</p>
+      <h2 id="hai-mua-tieu-de">Các chuyến <em class="danh-dau">phiêu lưu</em></h2>
+      <p><b class="phu-nho">Hiện đã có 2 mùa, các mùa sau cũng đã sẵn sàng.</b> Mỗi mùa có bản tiếng Anh và bản tiếng Trung. Lời thoại hiện song song với tiếng Việt và có giọng đọc, để các em vừa nghe vừa hiểu.</p>
     </div>
 
     <article class="mua m1" id="season-1">
       <div class="mua-dau">
         <div>
-          <span class="so">01 / SEASON 1</span>
+          <span class="so">01 / SESSION 1</span>
           <h3>Hành trình của những giấc mơ</h3>
           <p class="phu"><span lang="en">The Journey of Dreams</span> · <span lang="zh-Hans">梦想之旅</span> · 21 chương</p>
         </div>
       </div>
       <div class="anh">
-        <img src="img/ss1.webp" alt="Thung lũng bốn mùa trong Season 1" width="1280" height="720" loading="lazy">
+        <img src="img/ss1.webp" alt="Thung lũng bốn mùa trong Session 1" width="1280" height="720" loading="lazy">
         <div class="ban"><img src="img/bong.webp" alt="Bông" width="230" height="496" loading="lazy"><img src="img/bich.webp" alt="Bịch" width="276" height="497" loading="lazy"><img src="img/leo.webp" alt="Leo" width="223" height="496" loading="lazy"></div>
       </div>
       <div class="chi-tiet">
-        <section><h4>Câu chuyện</h4><p>Một trận gió lạ cuốn bay những từ phép thuật khỏi các câu chuyện cổ tích. Bông, Bịch và Leo lên đường nhặt lại từng chữ, đi qua 21 chương truyện, xa tới tận Cung Trăng.</p></section>
-        <section><h4>Các bạn nhỏ sẽ làm gì</h4><p>Ghép những mảnh chữ thành phép thuật rồi dùng đúng lúc để gỡ rối cho câu chuyện. Có bóng đèn gợi ý khi bí, Từ Điển để tra lại từ, và nhiều cái kết để chơi thêm lần nữa.</p></section>
+        <section><h4>Câu chuyện</h4><p>Một trận gió lạ cuốn bay những từ phép thuật khỏi các câu chuyện cổ tích. Bông, Bịch và Leo lên đường nhặt lại từng mảnh chữ phép thuật qua 21 chương truyện kỳ thú, phiêu lưu tới tận Cung Trăng.</p></section>
+        <section><h4>Các em sẽ làm gì?</h4><p>Ghép những mảnh chữ thành phép thuật rồi dùng đúng lúc để gỡ rối cho câu chuyện. Có bóng đèn gợi ý khi bí, Từ Điển để tra lại từ, và nhiều cái kết để chơi thêm lần nữa.</p></section>
         <section><h4>Chọn ngôn ngữ</h4>
           <div class="nut-hang">
             <a class="nut" href="https://haianhhadang-collab.github.io/lit-ss1-english/" lang="en">Chơi tiếng Anh</a>
@@ -300,18 +327,18 @@ ol.buoc { padding: 0; margin: 0; }
     <article class="mua m2" id="season-2">
       <div class="mua-dau">
         <div>
-          <span class="so">02 / SEASON 2</span>
-          <h3>Giấc Mơ Vẫn Tiếp Diễn</h3>
+          <span class="so">02 / SESSION 2</span>
+          <h3>Vẫn còn đang mơ</h3>
           <p class="phu"><span lang="en">The Dream's Going On</span> · <span lang="zh-Hans">梦还在继续</span> · 10 chương</p>
         </div>
       </div>
       <div class="anh">
-        <img src="img/ss2.webp" alt="Chặng đầu của Season 2, gần Mặt Trời" width="1280" height="720" loading="lazy">
+        <img src="img/ss2.webp" alt="Chặng đầu của Session 2, gần Mặt Trời" width="1280" height="720" loading="lazy">
         <div class="ban"><img src="img/lethe.webp" alt="Lethe" width="186" height="496" loading="lazy"></div>
       </div>
       <div class="chi-tiet">
-        <section><h4>Câu chuyện</h4><p>Đêm sao chổi bay ngang, Lethe lạc vào một giấc mơ giữa các vì sao. Muốn về nhà, cậu phải băng qua cả Thái Dương Hệ, mười chương đường dài, bắt đầu từ Sao Thủy.</p></section>
-        <section><h4>Các bạn nhỏ sẽ làm gì</h4><p>Mỗi chặng đường là một lớp từ mới cần ghép thành phép thuật. Câu chuyện nối tiếp Season 1, nhưng bạn nào mới bắt đầu vẫn chơi trọn vẹn được.</p></section>
+        <section><h4>Câu chuyện</h4><p>Đêm sao chổi bay ngang, Lethe lạc vào một giấc mơ giữa các vì sao. Muốn về nhà, cậu phải băng qua cả Thái Dương Hệ. Câu chuyện nối tiếp Session 1, nhưng em nào mới bắt đầu vẫn chơi trọn vẹn được.</p></section>
+        <section><h4>Điểm thú vị trong mùa này</h4><p>Hành trình dài 10 chương, mỗi chương các em sẽ khám phá một hành tinh, bắt đầu từ Sao Thủy và mở rộng ra vũ trụ bao la. Nội dung khoa học được cố vấn chuyên môn trực tiếp bởi Chủ tịch Hội Thiên văn và Vũ trụ học Việt Nam (VACA).</p></section>
         <section><h4>Chọn ngôn ngữ</h4>
           <div class="nut-hang">
             <a class="nut" href="https://haianhhadang-collab.github.io/lit-ss2-english/" lang="en">Chơi tiếng Anh</a>
@@ -320,17 +347,26 @@ ol.buoc { padding: 0; margin: 0; }
         </section>
       </div>
     </article>
+
+    <article class="mua sap" aria-labelledby="sap-tieu-de">
+      <div class="manh-bi" aria-hidden="true"><span>?</span><span>?</span><span>?</span></div>
+      <div>
+        <span class="so">Sắp ra mắt</span>
+        <h3 id="sap-tieu-de">Những mùa phiêu lưu tiếp theo</h3>
+        <p>Thế giới của Bông, Bịch và Leo vẫn còn rất nhiều vùng đất mới, những chủ đề văn học, khoa học thú vị đang được đội ngũ phát triển và các chuyên gia ấp ủ cho những mùa kế tiếp.</p>
+      </div>
+    </article>
   </section>
 
   <section id="cach-choi" aria-labelledby="cach-choi-tieu-de">
     <div class="muc-dau" style="padding-top:0">
-      <h2 id="cach-choi-tieu-de">Học bằng cách <em>chơi thật sự.</em></h2>
+      <h2 id="cach-choi-tieu-de">Học bằng cách <em>chơi thật sự</em></h2>
       <p>Không có bài tập khô khan. Từ mới xuất hiện đúng lúc câu chuyện cần đến nó.</p>
     </div>
     <ol class="buoc">
-      <li><h4>Gặp chị Angela</h4><p>Người dẫn chuyện của LIT chào các bạn ở đầu game và chỉ cách chơi từng bước.</p></li>
+      <li><h4>Gặp chị Angela</h4><p>Người dẫn chuyện của LIT chào các bạn ở đầu game và hướng dẫn cách chơi từng bước.</p></li>
       <li><h4>Nhặt mảnh chữ</h4><p>Nghe, nhìn và nhặt những mảnh chữ rơi rải rác trong từng cảnh truyện.</p></li>
-      <li><h4>Ghép phép thuật</h4><p>Ghép đúng các mảnh thành một từ, từ ấy trở thành phép thuật để gỡ rối cho câu chuyện.</p></li>
+      <li><h4>Ghép phép thuật</h4><p>Ghép đúng các mảnh thành từ vựng, từ ấy hóa thành phép thuật giúp nhân vật vượt qua thử thách.</p></li>
       <li><h4>Chọn cái kết</h4><p>Mỗi lựa chọn dẫn tới một cái kết khác. Chơi lại để khám phá những cái kết còn lại.</p></li>
     </ol>
   </section>
@@ -341,27 +377,30 @@ ol.buoc { padding: 0; margin: 0; }
       <p class="nho-hoa">Dành cho ba mẹ</p>
       <h2 id="lit-tieu-de">Vì sao lại là <em>LIT?</em></h2>
       <ul class="chu-lit">
-        <li><b>L</b>Learning · Học</li>
-        <li><b>I</b>Interest · Yêu thích</li>
-        <li><b>T</b>Technology · Công nghệ</li>
+        <li><b>L</b><span>Learning · Học</span></li>
+        <li><b>I</b><span>Interest · Yêu thích</span></li>
+        <li><b>T</b><span>Technology · Công nghệ</span></li>
       </ul>
       <p>Mục tiêu của LIT Education là giúp người học kết hợp ba điều ấy: việc học đi cùng niềm yêu thích, và công nghệ làm cầu nối. Khi đã mê một câu chuyện, các bạn nhỏ đón nhận từ mới tự nhiên như đang chơi.</p>
-      <p>Các game trên trang này do Bố của Bông và Bịch đồng hành cùng LIT Education phát triển.</p>
+      <p>Các game trên trang này do bố của Bông và Bịch đồng hành cùng LIT Education phát triển. Mỗi mùa game là một hành trình dài hơi được đầu tư chỉn chu về nội dung lẫn hình ảnh. Bên cạnh phiên bản chơi nhanh trên web, tất cả các game đều có ứng dụng trên điện thoại di động và bản cài đặt riêng cho máy tính để ba mẹ dễ dàng cho bé trải nghiệm mọi lúc, mọi nơi.</p>
       <div class="nut-hang"><a class="nut" href="https://liteducation.vn/gioi-thieu/" target="_blank" rel="noopener">Tìm hiểu LIT Education<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
     </div>
   </section>
 
   <section class="meo" aria-label="Trước khi chơi">
-    <div><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 21h8"/></svg>Chơi trên mọi màn hình</h4><p>Máy tính, máy tính bảng hay điện thoại đều chơi được. Với điện thoại, hãy xoay ngang màn hình để tranh hiện trọn vẹn.</p></div>
-    <div><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>Toàn màn hình</h4><p>Bấm nút ở góc trên bên phải màn hình chính, hoặc bật trong Tùy chọn, để game phủ kín màn hình. Safari trên iPhone chưa hỗ trợ tính năng này.</p></div>
-    <div><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>Tự lưu tiến trình</h4><p>Phần đã chơi được lưu ngay trong trình duyệt của máy đang dùng. Đổi máy hoặc xóa dữ liệu trình duyệt thì sẽ bắt đầu lại từ đầu.</p></div>
+    <div><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 21h8"/></svg>Chơi trên mọi màn hình</h4><p>Máy tính, máy tính bảng hay điện thoại đều chơi được. Với điện thoại, hãy xoay ngang màn hình để hình ảnh hiển thị trọn vẹn.</p></div>
+    <div><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="14" height="10" rx="1.5"/><path d="M6 18h6"/><rect x="17" y="8" width="5" height="12" rx="1.2"/></svg>Đa nền tảng</h4><p>Tất cả các game đều có phiên bản ứng dụng trên điện thoại di động và bản cài đặt dành cho máy tính, mang lại trải nghiệm mượt mà và ổn định hơn so với trình duyệt web.</p></div>
+    <div><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>Toàn màn hình</h4><p>Bấm nút ở góc trên bên phải màn hình chính, hoặc bật trong Tùy chọn, để game phủ kín màn hình. Safari trên iPhone chưa hỗ trợ tính năng này; ba mẹ có thể tải ứng dụng di động để bé chơi toàn màn hình dễ dàng hơn.</p></div>
+    <div><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>Tự lưu tiến trình</h4><p>Khi chơi trên web, tiến trình được tự động lưu trên trình duyệt của thiết bị hiện tại. Nếu đổi máy hoặc xóa lịch sử trình duyệt, bé sẽ cần chơi lại từ đầu.</p></div>
   </section>
 </main>
 
 <footer class="cuoi">
-  <span>H&amp;LITGame · Game học ngoại ngữ của E/CA LIT</span>
+  <span>H&amp;LITGame · Chuỗi game học ngoại ngữ nhiều mùa</span>
   <span>Đồng hành cùng LIT Education</span>
 </footer>
 </div>
+<script>/* Chế độ sửa chữ: mở trang kèm ?sua để sửa chữ ngay trên giao diện */
+(function () { if (!/[?&]sua(=|&|$)/.test(location.search)) return; var s = document.createElement("script"); s.src = "sua-chu.js"; s.id = "sua-tai"; document.body.appendChild(s); })();</script>
 </body>
 </html>
