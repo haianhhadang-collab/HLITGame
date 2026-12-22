@@ -22,7 +22,7 @@
   --vang: #ffc83d; --vang-nhat: #fff1c4;
   --bh: #22b39b; --bh-dam: #0b7564; --bh-nhat: #ddf5ee;
   --tim: #7a5cf0; --tim-dam: #5a3fcf; --tim-nhat: #ece7fe;
-  --troi: #4aa8ff; --troi-nhat: #e3f1ff;
+  --troi: #4aa8ff; --troi-dam: #1a62ad; --troi-nhat: #e3f1ff;
   --bong: 0 5px 0 rgba(31, 42, 92, .07), 0 12px 28px rgba(31, 42, 92, .07);
   --le: clamp(18px, 5vw, 72px); --rong: 1440px;
   --sans: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, HanSans, sans-serif;
@@ -86,12 +86,13 @@ h1 em b { font-weight: 800; color: var(--cam); }
 .so-lieu > div:nth-child(2) b { background: var(--bh-nhat); color: var(--bh-dam); }
 .so-lieu > div:nth-child(3) b { background: var(--tim-nhat); color: var(--tim-dam); }
 .so-lieu span { display: block; white-space: nowrap; font-size: 13px; font-weight: 600; line-height: 1.3; }
-/* Hai thẻ vào game ngay ở màn đầu: mỗi mùa một màu */
-.vao { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 2vw, 24px); padding-bottom: clamp(16px, 3.2svh, 34px); }
+/* Ba thẻ vào game ngay ở màn đầu: mỗi mùa một màu */
+.vao { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(12px, 2vw, 24px); padding-bottom: clamp(16px, 3.2svh, 34px); }
 .the { display: grid; grid-template-columns: minmax(110px, 38%) 1fr; gap: clamp(12px, 1.6vw, 20px); align-items: center; background: var(--trang); border: 2px solid transparent; border-radius: 24px; padding: 10px; box-shadow: var(--bong); transition: transform .2s, border-color .2s; }
 .the:hover { transform: translateY(-3px); }
 .the.m1 { background: linear-gradient(120deg, var(--bh-nhat), var(--trang) 60%); } .the.m1:hover { border-color: var(--bh); } .the.m1 .nho-hoa { color: var(--bh-dam); }
 .the.m2 { background: linear-gradient(120deg, var(--tim-nhat), var(--trang) 60%); } .the.m2:hover { border-color: var(--tim); } .the.m2 .nho-hoa { color: var(--tim-dam); }
+.the.m5 { background: linear-gradient(120deg, var(--troi-nhat), var(--trang) 60%); } .the.m5:hover { border-color: var(--troi); } .the.m5 .nho-hoa { color: var(--troi-dam); }
 .the img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; background: var(--vien); }
 .the h2 { font-size: clamp(17px, 1.6vw, 22px); font-weight: 750; letter-spacing: -.02em; line-height: 1.25; margin: 2px 0 10px; }
 .the .nho-hoa { font-size: 11px; }
@@ -110,12 +111,12 @@ h1 em b { font-weight: 800; color: var(--cam); }
 .muc-dau h2 em { font-style: normal; color: var(--cam); }
 .muc-dau p { color: var(--nhat); max-width: 400px; font-size: 15.5px; }
 
-/* ---------- Hai mùa: mỗi mùa một khối màu ---------- */
+/* ---------- Các mùa: mỗi mùa một khối màu ---------- */
 .mua { margin-bottom: clamp(28px, 4vw, 48px); scroll-margin-top: 16px; border-radius: 32px; padding: clamp(18px, 3vw, 40px); }
-.mua.m1 { background: var(--bh-nhat); } .mua.m2 { background: var(--tim-nhat); }
+.mua.m1 { background: var(--bh-nhat); } .mua.m2 { background: var(--tim-nhat); } .mua.m5 { background: var(--troi-nhat); }
 .mua-dau { display: flex; justify-content: space-between; gap: 18px; align-items: end; margin-bottom: 18px; }
 .mua-dau .so { display: inline-block; color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .14em; padding: 5px 12px; border-radius: 999px; margin-bottom: 10px; }
-.m1 .so { background: var(--bh-dam); } .m2 .so { background: var(--tim-dam); }
+.m1 .so { background: var(--bh-dam); } .m2 .so { background: var(--tim-dam); } .m5 .so { background: var(--troi-dam); }
 .mua-dau h3 { font-size: clamp(26px, 3.2vw, 40px); font-weight: 800; letter-spacing: -.03em; line-height: 1.15; }
 .mua-dau .phu { font-size: 14.5px; color: var(--nhat); margin-top: 6px; }
 .anh { position: relative; border-radius: 24px; overflow: hidden; background: var(--vien); box-shadow: var(--bong); }
@@ -124,6 +125,9 @@ h1 em b { font-weight: 800; color: var(--cam); }
 .ban img { height: clamp(120px, 24vw, 330px); width: auto; }
 .ban img + img { height: clamp(104px, 20vw, 280px); }
 .ban img + img + img { height: clamp(98px, 19vw, 266px); }
+/* Session 5: Angela người lớn, Leo sáu tuổi, Yuki cỡ con mèo; Angela đứng ngoài cùng, quay vào trong */
+.m5 .ban { flex-direction: row-reverse; } .m5 .ban img:first-child { transform: scaleX(-1); }
+.m5 .ban img { height: clamp(130px, 27vw, 372px); } .m5 .ban img + img { height: clamp(84px, 17.4vw, 240px); } .m5 .ban img + img + img { height: clamp(46px, 9.4vw, 130px); }
 .chi-tiet { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: clamp(12px, 1.6vw, 20px); padding-top: clamp(14px, 2vw, 22px); }
 .chi-tiet > section { background: var(--trang); border-radius: 20px; padding: 20px 22px 22px; }
 .chi-tiet h4 { font-size: 18px; font-weight: 750; margin: 0 0 6px; }
@@ -172,6 +176,8 @@ ol.buoc { padding: 0; margin: 0; }
 @media (max-width: 1100px) {
   .giua { grid-template-columns: 1fr; gap: 18px; align-content: end; align-self: center; } .angela { display: none; }
   .loi-dau { max-width: 620px; }
+  .the { grid-template-columns: 1fr; align-items: start; align-content: start; }
+  .the > div { padding: 0 6px 6px; }
   .thanh .an-nho { display: none; } .thanh nav a { white-space: nowrap; padding: 8px 10px; }
   .chi-tiet { grid-template-columns: 1fr 1fr; } .chi-tiet > :last-child { grid-column: 1 / -1; }
   .buoc { grid-template-columns: 1fr 1fr; }
@@ -185,7 +191,7 @@ ol.buoc { padding: 0; margin: 0; }
   .manh { gap: 8px; margin-bottom: 4px; } .manh span { width: 34px; font-size: 17px; border-radius: 10px; }
   .so-lieu { margin-top: 14px; gap: 8px; } .so-lieu > div { padding: 6px 10px 6px 6px; gap: 8px; } .so-lieu b { min-width: 34px; height: 34px; font-size: 18px; } .so-lieu span { font-size: 12px; } .so-lieu span.dai { max-width: 110px; }
   .vao { grid-template-columns: 1fr; gap: 10px; }
-  .the { grid-template-columns: 112px 1fr; padding: 8px; border-radius: 18px; }
+  .the { grid-template-columns: 112px 1fr; align-items: center; padding: 8px; border-radius: 18px; } .the > div { padding: 0; }
   .the h2 { margin-bottom: 8px; }
   .nut { min-height: 44px; padding: 8px 15px; font-size: 14px; }
   .muc-dau { display: block; } .muc-dau p { margin-top: 10px; }
@@ -290,6 +296,16 @@ ol.buoc { padding: 0; margin: 0; }
         </div>
       </div>
     </div>
+    <div class="the m5">
+      <img src="img/ss5.webp" alt="" width="1280" height="720">
+      <div>
+        <p class="nho-hoa">Session 5 · 11 chương</p>
+        <h2>Ai ở đó không?</h2>
+        <div class="nut-hang">
+          <a class="nut" href="https://haianhhadang-collab.github.io/lit-ss5-english/" lang="en">English</a>
+        </div>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -297,7 +313,7 @@ ol.buoc { padding: 0; margin: 0; }
   <section id="hai-mua" aria-labelledby="hai-mua-tieu-de">
     <div class="muc-dau">
       <h2 id="hai-mua-tieu-de">Các chuyến <em class="danh-dau">phiêu lưu</em></h2>
-      <p><b class="phu-nho">Hiện đã có 2 mùa, các mùa sau cũng đã sẵn sàng.</b> Mỗi mùa có bản tiếng Anh và bản tiếng Trung. Lời thoại hiện song song với tiếng Việt và có giọng đọc, để các em vừa nghe vừa hiểu.</p>
+      <p><b class="phu-nho">Hiện đã có 3 mùa, các mùa sau cũng đã sẵn sàng.</b> Session 1 và Session 2 có bản tiếng Anh và bản tiếng Trung, Session 5 có bản tiếng Anh. Lời thoại hiện song song với tiếng Việt và có giọng đọc, để các em vừa nghe vừa hiểu.</p>
     </div>
 
     <article class="mua m1" id="season-1">
@@ -343,6 +359,29 @@ ol.buoc { padding: 0; margin: 0; }
           <div class="nut-hang">
             <a class="nut" href="https://haianhhadang-collab.github.io/lit-ss2-english/" lang="en">Chơi tiếng Anh</a>
             <a class="nut vien" href="https://haianhhadang-collab.github.io/lit-ss2-chinese/">Chơi tiếng Trung</a>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <article class="mua m5" id="season-5">
+      <div class="mua-dau">
+        <div>
+          <span class="so">05 / SESSION 5</span>
+          <h3>Ai ở đó không?</h3>
+          <p class="phu"><span lang="en">Is Anybody There?</span> · 11 chương</p>
+        </div>
+      </div>
+      <div class="anh">
+        <img src="img/ss5.webp" alt="Thị trấn tí hon bên trong chiếc radio cũ, chương đầu của Session 5" width="1280" height="720" loading="lazy">
+        <div class="ban"><img src="img/angela5.webp" alt="Chị Angela" width="289" height="620" loading="lazy"><img src="img/leo5.webp" alt="Leo" width="175" height="430" loading="lazy"><img src="img/yuki5.webp" alt="Mèo Yuki" width="223" height="300" loading="lazy"></div>
+      </div>
+      <div class="chi-tiet">
+        <section><h4>Câu chuyện</h4><p>Một chiều mưa, Leo ráp xong chiếc radio cũ thì thấy dư một con ốc. Em gõ lên nóc máy, hỏi: “Có ai trong đó không ạ?”, và có tiếng gõ đáp lại. Leo, chị Angela và mèo Yuki bước vào những xứ sở tí hon bên trong các món đồ quen thuộc. Bông và Bịch cũng ghé sang giúp một tay.</p></section>
+        <section><h4>Điểm thú vị trong mùa này</h4><p>Mỗi chương mở ra một câu hỏi lớn, từ <span lang="en">What, Where, Who</span> đến <span lang="en">How, Why</span> và <span lang="en">What if</span>. Các em xếp khối chữ thành câu hỏi hoàn chỉnh để sửa máy, rồi khám phá cách tủ lạnh, điện thoại, nồi cơm điện hay đồng hồ hoạt động.</p></section>
+        <section><h4>Chọn ngôn ngữ</h4>
+          <div class="nut-hang">
+            <a class="nut" href="https://haianhhadang-collab.github.io/lit-ss5-english/" lang="en">Chơi tiếng Anh</a>
           </div>
         </section>
       </div>
