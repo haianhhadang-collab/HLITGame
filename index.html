@@ -236,6 +236,27 @@ ol.buoc { padding: 0; margin: 0; }
 @media (max-width: 1100px) { .meo { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 680px) { .giua > .so-lieu { grid-template-columns: 1fr 1fr; } .so-lieu span { white-space: normal; } .so-lieu > div { min-width: 0; } .mua.sap { grid-template-columns: 1fr; } .manh-bi span { width: 46px; font-size: 24px; } .meo { grid-template-columns: 1fr; } .so-lieu span strong { font-size: 12.5px; } }
 @media (prefers-reduced-motion: reduce) { .manh-bi span { animation: none; } }
+
+/* Game hành động và tương tác */
+.hd { scroll-margin-top: 16px; }
+.hd-luoi { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: clamp(14px, 2vw, 24px); }
+.hd-the { display: flex; flex-direction: column; background: var(--trang); border: 2px solid transparent; border-radius: 24px; padding: 10px; box-shadow: var(--bong); transition: transform .15s, border-color .15s; }
+.hd-the:hover { transform: translateY(-3px); }
+.hd-anh img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; background: var(--vien); }
+.hd-noi { display: flex; flex-direction: column; flex: 1; padding: 14px 10px 8px; }
+.hd-noi h3 { font-size: clamp(20px, 1.8vw, 24px); font-weight: 800; letter-spacing: -.02em; line-height: 1.2; margin: 8px 0 2px; }
+.hd-noi p { margin: 0 0 10px; font-size: 15.5px; }
+.hd-noi .hd-loai { color: var(--nhat); font-weight: 650; font-size: 14px; }
+.hd-noi .hd-hoc { font-size: 14.5px; margin-top: auto; padding-top: 6px; }
+.hd-noi .nut { align-self: flex-start; margin-top: 6px; }
+.hd-tuoi { align-self: flex-start; color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 4px 11px; border-radius: 999px; }
+.hd-the.m-cam { background: linear-gradient(160deg, var(--cam-nhat), var(--trang) 55%); } .m-cam .hd-tuoi { background: var(--cam-dam); } .hd-the.m-cam:hover { border-color: var(--cam); }
+.hd-the.m-bh { background: linear-gradient(160deg, var(--bh-nhat), var(--trang) 55%); } .m-bh .hd-tuoi { background: var(--bh-dam); } .hd-the.m-bh:hover { border-color: var(--bh); }
+.hd-the.m-troi { background: linear-gradient(160deg, var(--troi-nhat), var(--trang) 55%); } .m-troi .hd-tuoi { background: var(--troi-dam); } .hd-the.m-troi:hover { border-color: var(--troi); }
+.hd-the.m-tim { background: linear-gradient(160deg, var(--tim-nhat), var(--trang) 55%); } .m-tim .hd-tuoi { background: var(--tim-dam); } .hd-the.m-tim:hover { border-color: var(--tim); }
+.hd-the.m-vang { background: linear-gradient(160deg, var(--vang-nhat), var(--trang) 55%); } .m-vang .hd-tuoi { background: #a86a00; } .hd-the.m-vang:hover { border-color: var(--vang); }
+.hd-ghi { color: var(--nhat); font-size: 14.5px; margin: 18px 4px 0; }
+@media (prefers-reduced-motion: reduce) { .hd-the { transition: none; } .hd-the:hover { transform: none; } }
 </style>
 </head>
 <body>
@@ -246,6 +267,7 @@ ol.buoc { padding: 0; margin: 0; }
     <nav aria-label="Trên trang này">
       <span class="an-nho">Cùng LIT Education</span>
       <a class="ngoai-nho" href="#hai-mua">Các mùa</a>
+      <a class="ngoai-nho" href="#game-tuong-tac">Game hành động</a>
       <a class="ngoai-nho" href="#cach-choi">Cách chơi</a>
       <a href="#lit">Dành cho ba mẹ</a>
     </nav>
@@ -397,6 +419,71 @@ ol.buoc { padding: 0; margin: 0; }
         <p>Thế giới của Bông, Bịch và Leo vẫn còn rất nhiều vùng đất mới, những chủ đề văn học, khoa học thú vị đang được đội ngũ phát triển và các chuyên gia ấp ủ cho những mùa kế tiếp.</p>
       </div>
     </article>
+  </section>
+
+  <section id="game-tuong-tac" class="hd" aria-labelledby="hd-tieu-de">
+    <div class="muc-dau">
+      <h2 id="hd-tieu-de">Game hành động <em class="danh-dau">và tương tác</em></h2>
+      <p><b class="phu-nho">Cho nhiều lứa tuổi, từ mẫu giáo đến cả nhà.</b> Mỗi pha đua xe, đấu xe tăng hay ghép chữ đều gắn với một từ cần nhận ra, nói ra hoặc viết ra. Các em học từ trong lúc chơi mà không phải dừng lại để học.</p>
+    </div>
+    <div class="hd-luoi">
+      <article class="hd-the m-cam">
+        <a class="hd-anh" href="https://haianhhadang-collab.github.io/velocity-warfare/" tabindex="-1" aria-hidden="true"><img src="img/g-velocity.webp" alt="" width="800" height="450" loading="lazy"></a>
+        <div class="hd-noi">
+          <span class="hd-tuoi">Từ 8 tuổi</span>
+          <h3><span lang="en">Velocity Warfare</span></h3>
+          <p class="hd-loai">Đua xe chiến đấu</p>
+          <p>Đua xe vừa né đạn vừa săn đối thủ trên 6 đường đua. Băng qua cổng mang đúng từ để nhận vũ khí đặc biệt: tên lửa đuổi, đạn lửa, đạn băng.</p>
+          <p class="hd-hoc"><b>Học:</b> Từ vựng tiếng Anh hoặc tiếng Trung</p>
+          <a class="nut" href="https://haianhhadang-collab.github.io/velocity-warfare/">Chơi ngay</a>
+        </div>
+      </article>
+      <article class="hd-the m-bh">
+        <a class="hd-anh" href="https://haianhhadang-collab.github.io/steel-wildlands/" tabindex="-1" aria-hidden="true"><img src="img/g-steel.webp" alt="" width="800" height="450" loading="lazy"></a>
+        <div class="hd-noi">
+          <span class="hd-tuoi">Từ 8 tuổi</span>
+          <h3><span lang="en">Steel Wildlands</span></h3>
+          <p class="hd-loai">Xe tăng thế giới mở</p>
+          <p>Lái xe tăng khám phá thành phố, rừng núi và hạ đoàn xe địch. Nghe máy đọc một từ rồi lái tới đúng hình để nhận phần thưởng.</p>
+          <p class="hd-hoc"><b>Học:</b> Từ vựng tiếng Anh hoặc tiếng Trung</p>
+          <a class="nut" href="https://haianhhadang-collab.github.io/steel-wildlands/">Chơi ngay</a>
+        </div>
+      </article>
+      <article class="hd-the m-troi">
+        <a class="hd-anh" href="https://haianhhadang-collab.github.io/roadfire-frontier/" tabindex="-1" aria-hidden="true"><img src="img/g-roadfire.webp" alt="" width="800" height="450" loading="lazy"></a>
+        <div class="hd-noi">
+          <span class="hd-tuoi">Từ 8 tuổi</span>
+          <h3><span lang="en">Roadfire Frontier</span></h3>
+          <p class="hd-loai">Đua xe trên xa lộ 3D</p>
+          <p>Băng qua 10 vùng đất, chặn đoàn xe bọc thép và hộ tống xe bạn. Đi qua làn có từ đúng để sửa xe, nạp đạn và tăng điểm.</p>
+          <p class="hd-hoc"><b>Học:</b> Từ vựng tiếng Anh hoặc tiếng Trung</p>
+          <a class="nut" href="https://haianhhadang-collab.github.io/roadfire-frontier/">Chơi ngay</a>
+        </div>
+      </article>
+      <article class="hd-the m-tim">
+        <a class="hd-anh" href="https://haianhhadang-collab.github.io/word-fever/" tabindex="-1" aria-hidden="true"><img src="img/g-wordfever.webp" alt="" width="800" height="450" loading="lazy"></a>
+        <div class="hd-noi">
+          <span class="hd-tuoi">Từ 10 tuổi · cả nhà</span>
+          <h3><span lang="en">Word Fever</span></h3>
+          <p class="hd-loai">Ghép chữ trên bàn cờ</p>
+          <p>Từ 2 đến 4 người, chơi chung một máy hoặc mỗi người một máy qua mã phòng. Ghép chữ thành từ, nhân điểm ở ô thưởng, đấu với máy ba mức khó.</p>
+          <p class="hd-hoc"><b>Học:</b> Vốn từ và chính tả tiếng Anh</p>
+          <a class="nut" href="https://haianhhadang-collab.github.io/word-fever/">Chơi ngay</a>
+        </div>
+      </article>
+      <article class="hd-the m-vang">
+        <a class="hd-anh" href="https://haianhhadang-collab.github.io/word-runners/" tabindex="-1" aria-hidden="true"><img src="img/g-wordrunners.webp" alt="" width="800" height="450" loading="lazy"></a>
+        <div class="hd-noi">
+          <span class="hd-tuoi">Từ 5 tuổi</span>
+          <h3><span lang="en">Word Runners</span></h3>
+          <p class="hd-loai">Chạy cùng đội người que</p>
+          <p>Trước mỗi ngã rẽ có hai cổng. Bé nói to từ của cổng muốn đi, đội rẽ sang đó và đông thêm. Cuối màn là trận đấu nhìn hình nói tên.</p>
+          <p class="hd-hoc"><b>Học:</b> Phát âm 277 từ tiếng Anh, 22 chủ đề</p>
+          <a class="nut" href="https://haianhhadang-collab.github.io/word-runners/">Chơi ngay</a>
+        </div>
+      </article>
+    </div>
+    <p class="hd-ghi">Chơi ngay trên trình duyệt máy tính hoặc điện thoại. Trên điện thoại, ba game đua xe và xe tăng tự xoay ngang màn hình.</p>
   </section>
 
   <section id="cach-choi" aria-labelledby="cach-choi-tieu-de">
